@@ -7,11 +7,19 @@
 **索引網址（加進 DSH 的就是這個）**
 
 ```
-https://raw.githubusercontent.com/TW199501/dsh-plugin-index/main/index.json
+https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.json
 ```
 
-新增外掛**不用改這個 repo**：只要外掛是 public 的 GitHub repo、`package.json` 宣告 `dsh.bundle`，
-排程重建時就會自動收錄（見 [自動收錄](#自動收錄預設)）。
+## 收錄標準
+
+外掛只要符合這幾點，排程重建時就會**自動收錄**，不需要改這個 repo：
+
+| 條件 | 說明 |
+| --- | --- |
+| repo 名稱以 `dsh-` 開頭 | 本索引的統一命名標準，也是探索範圍（`discover.match: ["dsh-*"]`） |
+| repo 是 **public** | DSH 讀索引、讀說明、git 安裝都不帶憑證 |
+| `package.json` 宣告 `dsh.bundle` | 沒有的 repo（例如這個索引本身、文件 repo）會被跳過 |
+| 根目錄有 `icon.svg` | 會內嵌成 `data:` 網址，上限 32 KiB（可用 `plugins.json` 的 `icon` 換檔名） |
 
 ## 目前收錄的外掛
 
@@ -41,21 +49,32 @@ https://raw.githubusercontent.com/TW199501/dsh-plugin-index/main/index.json
   name: "@deepseek-ai/dsh-plugin-market"
   config:
     indexes:
-      - https://raw.githubusercontent.com/TW199501/dsh-plugin-index/main/index.json
+      - https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.json
 ```
 
-## 自動收錄（預設）
+## 這個 repo 的分支
 
-索引由 GitHub Actions 的 [`rebuild-index`](.github/workflows/rebuild.yml) 重建，**每 6 小時**一次，
-也可以在 **Actions → rebuild-index → Run workflow** 手動觸發。每次會：
+程式碼與產生的索引分開，所以索引更新不會碰到受保護分支（見 [BRANCHING.md](BRANCHING.md)）：
 
-1. 用 GitHub API 列出 `discover.owner` 名下符合 `discover.match`（預設 `dsh-*`）的 public repo
+| 分支 | 內容 | 誰更新 |
+| --- | --- | --- |
+| `main` / `dev` / `release` | 工具、設定、文件 | 人（照 elf-team-rule 的 PR 與快轉流程） |
+| `index-data` | **只有 `index.json`**（產生物，不進程式碼分支） | `rebuild-index` workflow 的機器人 |
+
+DSH 讀的是 `index-data`，所以「每 6 小時自動收錄」完全不需要 `main` 有任何變更。
+
+## 自動收錄
+
+[`rebuild-index`](.github/workflows/rebuild.yml) **每 6 小時**跑一次，也可以在
+**Actions → rebuild-index → Run workflow** 手動觸發。每次會：
+
+1. 用 GitHub API 列出 `discover.owner` 名下符合 `discover.match`（`dsh-*`）的 public repo
 2. 跳過 `discover.ignore`、fork，以及 `package.json` 沒有宣告 `dsh.bundle` 的 repo
 3. clone 每個 repo 的預設分支，把 HEAD commit 釘進索引
-4. 只有 `index.json` 真的變了，才由機器人 commit 並 push
+4. 只有 `index.json` 真的變了，才提交並推送到 `index-data`
 
-所以新外掛的流程是：開發完 → push 到 public repo →（最多等一個排程，或手動觸發）→ Discover 就看到它。
-不用回來改任何檔案。
+新外掛的流程就是：開發完 → push 到一個 `dsh-*` 的 public repo →（最多等一個排程，或手動觸發）→
+Discover 就看到它。不用回來改任何檔案。
 
 ### 卡片文案怎麼來的
 
@@ -101,29 +120,30 @@ https://raw.githubusercontent.com/TW199501/dsh-plugin-index/main/index.json
 ## 本機重建（選用）
 
 ```sh
-node tools/build-index.mjs           # 掃 DSH_PLUGINS_DIR 的 checkout，重建 index.json
-node tools/build-index.mjs --check   # 只檢查 index.json 是不是最新
+node tools/build-index.mjs           # 掃 DSH_PLUGINS_DIR 的 checkout，產生 index.json（已在 .gitignore）
+node tools/build-index.mjs --check   # 比對已發佈的 index-data/index.json
 ```
 
 本機模式會掃 `DSH_PLUGINS_DIR` 底下所有 git checkout，用 `remote.origin.url` 判斷是哪個 repo，
-所以資料夾名稱不必等於 repo 名稱。它會要求每個 checkout 的 HEAD 與 `origin` 相同——還沒 push 的
-commit 不能列進索引，這正好可以在 push 前先確認索引內容。
+所以資料夾名稱不必等於 repo 名稱（例如本機的 `zh-tw-locale/` 對應 `dsh-locale-zh-tw`）。
+它會要求每個 checkout 的 HEAD 與 `origin` 相同——還沒 push 的 commit 不能列進索引。
 
-檢查與驗證：
+驗證：
 
 ```sh
 node tools/check-index.mjs index.json    # 依 format 1 規則驗證
 ```
 
 `tools/check-index.mjs` 是 DSH 官方驗證器 `@deepseek-ai/dsh-plugin-market-index` 的 format 1 規則重寫，
-沒有相依套件，新 clone 不用安裝就能跑；[`validate-index`](.github/workflows/validate.yml) 會在每次 push 執行它。
+沒有相依套件，新 clone 不用安裝就能跑。[`validate-index`](.github/workflows/validate.yml) 會在每次 push
+與 PR 用同一條探索路徑重建一次，確認索引建得出來也合乎格式。
 
 ## 環境變數
 
 | 變數 | 預設 | 用途 |
 |---|---|---|
 | `DSH_PLUGINS_DIR` | `~/Documents/deepseek-harness/default-workspace` | 本機模式要掃的外掛 checkout 目錄 |
-| `DSH_INDEX_URL` | `https://raw.githubusercontent.com/TW199501/dsh-plugin-index/main/index.json` | 驗證相對圖示時使用的索引網址 |
+| `DSH_INDEX_URL` | `…/index-data/index.json` | 驗證相對圖示時使用的索引網址 |
 | `GITHUB_TOKEN` / `GH_TOKEN` | — | `--ci` 讀取 repo 清單所需（Actions 內由 `secrets.GITHUB_TOKEN` 提供） |
 | `GITHUB_REPOSITORY_OWNER` | `discover.owner` | `--ci` 要掃的帳號 |
 
@@ -131,12 +151,14 @@ node tools/check-index.mjs index.json    # 依 format 1 規則驗證
 
 | 檔案 | 用途 |
 |---|---|
-| `index.json` | 產生出來的索引（format 1），DSH 讀的就是這個；不要手改 |
 | `plugins.json` | 索引標題、分類、探索規則與外掛覆寫設定 |
-| `tools/build-index.mjs` | 探索 repo 並產生 `index.json`（本機模式、`--ci`、`--check`） |
+| `tools/build-index.mjs` | 探索 `dsh-*` repo 並產生 `index.json`（本機模式、`--ci`、`--check`） |
 | `tools/check-index.mjs` | 依 format 1 規則驗證索引 |
-| `.github/workflows/rebuild.yml` | 每 6 小時自動探索並重建索引 |
-| `.github/workflows/validate.yml` | push 時驗證 `index.json` |
+| `.github/workflows/rebuild.yml` | 每 6 小時探索並發佈到 `index-data` |
+| `.github/workflows/validate.yml` | push／PR 時重建並驗證索引 |
+| `BRANCHING.md` | 這個 repo 的分支規範 |
+
+`index.json` 不在任何程式碼分支上（`.gitignore` 已忽略）；產生後由 workflow 發佈到 `index-data`。
 
 ## 限制
 

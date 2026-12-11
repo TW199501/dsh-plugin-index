@@ -10,10 +10,13 @@
  * display metadata and are always listed; everything else is derived from the plugin's `locale/*.json` display
  * metadata and `package.json`.
  *
+ * The build writes `index.json` into the working tree; it is not committed on any code branch. The
+ * `rebuild-index` workflow publishes it to the unprotected `index-data` branch, which is what DSH reads.
+ *
  * Usage:
  *   node tools/build-index.mjs            rewrite index.json
  *   node tools/build-index.mjs --ci       discover through the GitHub API (GitHub Actions)
- *   node tools/build-index.mjs --check    fail when index.json is not what this run would write
+ *   node tools/build-index.mjs --check    fail when origin/index-data is not what this run would build
  *
  * Environment:
  *   DSH_PLUGINS_DIR           local checkouts (default: ~/Documents/deepseek-harness/default-workspace)
@@ -33,9 +36,17 @@ const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 const CONFIG_FILE = join(ROOT, 'plugins.json')
 const INDEX_FILE = join(ROOT, 'index.json')
 const PLUGINS_DIR = process.env.DSH_PLUGINS_DIR ?? join(homedir(), 'Documents', 'deepseek-harness', 'default-workspace')
-const INDEX_URL = process.env.DSH_INDEX_URL ?? 'https://raw.githubusercontent.com/TW199501/dsh-plugin-index/main/index.json'
+const INDEX_URL = process.env.DSH_INDEX_URL ?? 'https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.json'
 const CHECKOUTS = join(tmpdir(), 'dsh-plugin-index-checkouts')
 const MAX_ICON_BYTES = 32 * 1024
+
+/** Run git and return its output without trimming, for file contents. */
+function runGitRaw (args, dir) {
+  return execFileSync('git', dir === undefined ? args : ['-C', dir, ...args], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
+}
 
 /** Run git in `dir` (or the current directory when it is undefined). */
 function runGit (args, dir) {
@@ -319,24 +330,27 @@ async function main (argv) {
   const ci = argv.includes('--ci')
   const { text, summary } = await buildIndex({ ci })
   if (argv.includes('--check')) {
-    let current = ''
+    let published
     try {
-      current = await readFile(INDEX_FILE, 'utf8')
+      runGit(['fetch', '--quiet', '--depth=1', 'origin', 'index-data'])
+      published = runGitRaw(['show', 'FETCH_HEAD:index.json'])
     } catch {
-      // A missing index.json is out of date by definition.
+      console.error('讀不到已發佈的 index-data/index.json：先讓 rebuild-index 發佈一次，或確認 origin remote 可用。')
+      process.exitCode = 1
+      return
     }
-    if (current !== text) {
-      console.error('index.json 不是最新內容：請執行 node tools/build-index.mjs 並提交結果。')
+    if (published !== text) {
+      console.error('已發佈的索引與目前 repo 狀態不同：執行 node tools/build-index.mjs 後發佈，或等 rebuild-index 排程。')
       process.exitCode = 1
       return
     }
     console.log(summary.join('\n'))
-    console.log(`OK: index.json 已是最新（${String(summary.length)} 個外掛）`)
+    console.log(`OK: index-data/index.json 已是最新（${String(summary.length)} 個外掛）`)
     return
   }
   await writeFile(INDEX_FILE, text)
   console.log(summary.join('\n'))
-  console.log(`寫入 ${INDEX_FILE}（${String(summary.length)} 個外掛）`)
+  console.log(`寫入 ${INDEX_FILE}（${String(summary.length)} 個外掛）；發佈由 rebuild-index workflow 推到 index-data 分支`)
 }
 
 try {
