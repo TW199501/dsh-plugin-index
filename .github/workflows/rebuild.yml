@@ -1,0 +1,55 @@
+name: rebuild-index
+
+on:
+  schedule:
+    # Every 6 hours at :17 UTC. New plugin repositories and new commits are picked up from here.
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-index
+  cancel-in-progress: true
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Discover plugins and build index.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: node tools/build-index.mjs --ci
+      - name: Publish to the index-data branch when it changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # `index-data` is a data branch, not one of the code branches: it holds only index.json and the
+          # bot commits to it directly, so main/dev/release stay untouched by the scheduled rebuild.
+          parent=""
+          if git fetch --depth=1 origin index-data 2>/dev/null; then
+            parent=$(git rev-parse FETCH_HEAD)
+            if git show "${parent}:index.json" | cmp -s - index.json; then
+              echo "index.json 沒有變更"
+              exit 0
+            fi
+          fi
+
+          blob=$(git hash-object -w index.json)
+          tree=$(printf '100644 blob %s\tindex.json\n' "$blob" | git mktree)
+          if [ -n "$parent" ]; then
+            commit=$(git commit-tree "$tree" -p "$parent" -m "Rebuild plugin index")
+          else
+            commit=$(git commit-tree "$tree" -m "Rebuild plugin index")
+          fi
+          git push origin "${commit}:refs/heads/index-data"
+          echo "已發佈 ${commit} 到 index-data"
