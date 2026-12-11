@@ -10,6 +10,12 @@
 https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.json
 ```
 
+## 版本
+
+目前版本 [`v0.1.0`](https://github.com/TW199501/dsh-plugin-index/releases/tag/v0.1.0)。
+`v<semver>` 標記的是工具與文件的版本（這個 repo 沒有 `package.json`）；索引資料本身沒有版本，
+`format: 1` 才是格式版本。打版本的流程見 [BRANCHING.md](BRANCHING.md)。
+
 ## 收錄標準
 
 外掛只要符合這幾點，排程重建時就會**自動收錄**，不需要改這個 repo：
