@@ -2,8 +2,9 @@ name: rebuild-index
 
 on:
   schedule:
-    # Every 6 hours at :17 UTC. New plugin repositories and new commits are picked up from here.
-    - cron: '17 */6 * * *'
+    # Every 30 minutes. A plugin repository pushed now is listed within about half an hour, without
+    # waiting for a six-hour window; workflow_dispatch is still the way to publish immediately.
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:

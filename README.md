@@ -67,11 +67,11 @@ https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.jso
 | `main` / `dev` / `release` | 工具、設定、文件 | 人（照 elf-team-rule 的 PR 與快轉流程） |
 | `index-data` | **只有 `index.json`**（產生物，不進程式碼分支） | `rebuild-index` workflow 的機器人 |
 
-DSH 讀的是 `index-data`，所以「每 6 小時自動收錄」完全不需要 `main` 有任何變更。
+DSH 讀的是 `index-data`，所以「每 30 分鐘自動收錄」完全不需要 `main` 有任何變更。
 
 ## 自動收錄
 
-[`rebuild-index`](.github/workflows/rebuild.yml) **每 6 小時**跑一次，也可以在
+[`rebuild-index`](.github/workflows/rebuild.yml) **每 30 分鐘**跑一次，也可以在
 **Actions → rebuild-index → Run workflow** 手動觸發。每次會：
 
 1. 用 GitHub API 列出 `discover.owner` 名下符合 `discover.match`（`dsh-*`）的 public repo
@@ -160,7 +160,7 @@ node tools/check-index.mjs index.json    # 依 format 1 規則驗證
 | `plugins.json` | 索引標題、分類、探索規則與外掛覆寫設定 |
 | `tools/build-index.mjs` | 探索 `dsh-*` repo 並產生 `index.json`（本機模式、`--ci`、`--check`） |
 | `tools/check-index.mjs` | 依 format 1 規則驗證索引 |
-| `.github/workflows/rebuild.yml` | 每 6 小時探索並發佈到 `index-data` |
+| `.github/workflows/rebuild.yml` | 每 30 分鐘探索並發佈到 `index-data` |
 | `.github/workflows/validate.yml` | push／PR 時重建並驗證索引 |
 | `BRANCHING.md` | 這個 repo 的分支規範 |
 
@@ -168,7 +168,7 @@ node tools/check-index.mjs index.json    # 依 format 1 規則驗證
 
 ## 限制
 
-- 排程是每 6 小時：剛 push 的外掛最多等一個排程，或到 Actions 手動跑一次。
+- 排程是每 30 分鐘：剛 push 的外掛最多等一個排程，或到 Actions 手動跑一次。
 - DSH 端另有 **10 分鐘索引快取**；索引更新後，Discover 按重新整理或等快取過期才會看到。
 - 自動收錄的項目沒有 `category` 與 `engines`；像語言包這種綁 DSH 版本的，要自己補 `engines.dsh`。
 - 外掛 repo 必須公開；DSH 讀索引、讀說明與 git 安裝都不帶憑證。
