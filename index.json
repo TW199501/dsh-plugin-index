@@ -59,11 +59,11 @@
       "versions": [
         {
           "version": "1.0.1",
-          "publishTimestamp": 1797018734,
+          "publishTimestamp": 1797024565,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-calculator",
-            "commit": "fbaa05dda23f1cb519f16f9954f034e2e77d631c"
+            "commit": "3d1110492f590fd922c182d1c685bc5496b2f94a"
           }
         }
       ]
@@ -96,12 +96,12 @@
       },
       "versions": [
         {
-          "version": "1.2.0",
-          "publishTimestamp": 1797023980,
+          "version": "1.2.1",
+          "publishTimestamp": 1797024616,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-notebook",
-            "commit": "845544fae6d3d4a5f8c132afcf25d2cf3879f781"
+            "commit": "b503e10d9ea8ccb2bc5601e2896b2148bada188d"
           }
         }
       ]
@@ -136,11 +136,11 @@
       "versions": [
         {
           "version": "0.2.2-rc.5-1",
-          "publishTimestamp": 1797022883,
+          "publishTimestamp": 1797024522,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-locale-zh-tw",
-            "commit": "66283b9c3c1198806679335590017e8b1ac01754"
+            "commit": "6bebe810e4ff7103d27321c63cfa2b40b749f290"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0"
