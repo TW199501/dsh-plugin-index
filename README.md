@@ -97,7 +97,7 @@ Discover 就看到它。不用回來改任何檔案。
   "repo": "https://github.com/TW199501/dsh-locale-zh-tw",
   "category": "language",
   "keywords": ["locale", "zh-tw"],
-  "engines": { "dsh": "0.2.2-rc.5" },
+  "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0" },
   "title": { "en": "Traditional Chinese interface", "zh-tw": "繁體中文介面" },
   "description": { "en": "One line.", "zh-tw": "一行說明。" }
 }
