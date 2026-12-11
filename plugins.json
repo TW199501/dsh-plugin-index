@@ -1,0 +1,60 @@
+{
+  "author": "TW199501",
+  "index": {
+    "title": {
+      "en": "TW199501 DSH plugins",
+      "zh-tw": "TW199501 DSH 外掛索引"
+    },
+    "description": {
+      "en": "DeepSeek Harness plugins by TW199501: a calculator, a Markdown notebook, and the Traditional Chinese (Taiwan) interface.",
+      "zh-tw": "TW199501 開發的 DeepSeek Harness 外掛：計算機、Markdown 筆記本，以及繁體中文（台灣）介面。"
+    },
+    "categories": {
+      "tools": {
+        "title": { "en": "Tools", "zh-tw": "工具" }
+      },
+      "notes": {
+        "title": { "en": "Notes", "zh-tw": "筆記" }
+      },
+      "language": {
+        "title": { "en": "Language", "zh-tw": "語言" }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "dir": "dsh-calculator",
+      "repo": "https://github.com/TW199501/dsh-calculator",
+      "category": "tools",
+      "keywords": ["calculator", "math"],
+      "title": { "en": "Calculator", "zh-tw": "計算機" },
+      "description": {
+        "en": "Sidebar calculator with a keypad, expression evaluation, history and clipboard copy.",
+        "zh-tw": "側邊欄計算機：螢幕鍵盤、即時算式計算、紀錄與複製結果。"
+      }
+    },
+    {
+      "dir": "dsh-notebook",
+      "repo": "https://github.com/TW199501/dsh-notebook",
+      "category": "notes",
+      "keywords": ["notebook", "markdown", "notes"],
+      "title": { "en": "Notebook", "zh-tw": "筆記本" },
+      "description": {
+        "en": "Markdown notebook with a folder tree and the md-editor-rt live preview editor.",
+        "zh-tw": "資料夾樹 Markdown 筆記本，內建 md-editor-rt 即時預覽編輯器。"
+      }
+    },
+    {
+      "dir": "zh-tw-locale",
+      "repo": "https://github.com/TW199501/dsh-locale-zh-tw",
+      "category": "language",
+      "keywords": ["locale", "zh-tw", "traditional-chinese", "language"],
+      "engines": { "dsh": "0.2.2-rc.5" },
+      "title": { "en": "Traditional Chinese interface", "zh-tw": "繁體中文介面" },
+      "description": {
+        "en": "Adds Traditional Chinese (Taiwan) as an interface language; choose it in Settings → General → Language.",
+        "zh-tw": "把繁體中文（台灣）加入介面語言；在「設定 → 一般 → 語言」中選擇。"
+      }
+    }
+  ]
+}
