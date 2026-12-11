@@ -96,12 +96,12 @@
       },
       "versions": [
         {
-          "version": "1.1.0",
-          "publishTimestamp": 1797020752,
+          "version": "1.2.0",
+          "publishTimestamp": 1797023980,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-notebook",
-            "commit": "41d53bce155d5be37acc9e778001a5a0770943ee"
+            "commit": "845544fae6d3d4a5f8c132afcf25d2cf3879f781"
           }
         }
       ]
@@ -143,7 +143,7 @@
             "commit": "66283b9c3c1198806679335590017e8b1ac01754"
           },
           "engines": {
-            "dsh": "0.2.2-rc.5"
+            "dsh": ">=0.2.2-rc.5 <0.3.0"
           }
         }
       ]
