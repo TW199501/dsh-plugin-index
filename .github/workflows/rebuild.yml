@@ -1,0 +1,40 @@
+name: rebuild-index
+
+on:
+  schedule:
+    # Every 6 hours at :17 UTC. New plugin repositories and new commits are picked up from here.
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-index
+  cancel-in-progress: true
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Discover plugins and rebuild index.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: node tools/build-index.mjs --ci
+      - name: Commit and push the index when it changed
+        run: |
+          if git diff --quiet -- index.json; then
+            echo "index.json 沒有變更"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "Rebuild plugin index"
+          git push

@@ -1,5 +1,10 @@
 {
   "author": "TW199501",
+  "discover": {
+    "owner": "TW199501",
+    "match": ["dsh-*"],
+    "ignore": ["dsh-plugin-index"]
+  },
   "index": {
     "title": {
       "en": "TW199501 DSH plugins",
@@ -23,7 +28,6 @@
   },
   "plugins": [
     {
-      "dir": "dsh-calculator",
       "repo": "https://github.com/TW199501/dsh-calculator",
       "category": "tools",
       "keywords": ["calculator", "math"],
@@ -34,7 +38,6 @@
       }
     },
     {
-      "dir": "dsh-notebook",
       "repo": "https://github.com/TW199501/dsh-notebook",
       "category": "notes",
       "keywords": ["notebook", "markdown", "notes"],
@@ -45,7 +48,6 @@
       }
     },
     {
-      "dir": "zh-tw-locale",
       "repo": "https://github.com/TW199501/dsh-locale-zh-tw",
       "category": "language",
       "keywords": ["locale", "zh-tw", "traditional-chinese", "language"],
