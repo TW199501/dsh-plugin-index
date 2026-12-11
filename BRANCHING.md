@@ -9,7 +9,7 @@
 | 類型 | 第 3 種：自有專案（沒有上游） |
 | 本 repo（`origin`） | `TW199501/dsh-plugin-index` |
 | 部署位置 | `index-data` 分支上的 `index.json`；DSH 以 `https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.json` 讀取 |
-| 版本與 tag | 沒有版本號；`index-data` 每次重建即為最新 |
+| 版本與 tag | `v<semver>`，目前 `v0.1.0`；打在 `main` 的提交上，由維護者手動建立 |
 
 行尾：LF。
 
@@ -59,6 +59,18 @@ git merge --ff-only origin/release
 git push origin main
 ```
 
+打版本 tag（這個 repo 沒有 `package.json`，版本號由維護者決定；tag 一律打在 `main`）：
+
+```
+git fetch origin
+git switch main && git merge --ff-only origin/main
+git tag -a v<版本> -m "v<版本> — plugin index for DeepSeek Harness"
+git push origin v<版本>
+gh release create v<版本> --title v<版本> --generate-notes
+```
+
+索引本身沒有版本，`format: 1` 才是資料格式版本；`v<semver>` 只標記工具與文件的版本。
+
 本 repo 特有的索引發佈（平常由排程處理）：
 
 ```
@@ -83,6 +95,7 @@ node tools/build-index.mjs --check   # 比對已發佈的 index-data/index.json
 * 不在 `main`、`release` 上提交，也不 force push。
 * 不手動提交 `index-data`；它只由 `rebuild-index` workflow 產生（第一次建立時除外）。
 * 不把 `main` 上的 `index.json` 當發佈來源；DSH 讀的一律是 `index-data` 分支。
+* 不在未經 `release` → `main` 快轉的提交上打版本 tag。
 * 不在 check runs 未全部通過時快轉 `release`。
 * AI 助手只建立 PR 讓維護者合併，不自行合併 PR、不快轉 `main`／`release`；使用者明示例外時才照其指示。
 * `--ff-only` 失敗或合併有衝突時，停下來回報，不要自行處理。
