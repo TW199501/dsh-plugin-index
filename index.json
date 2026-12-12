@@ -58,12 +58,12 @@
       },
       "versions": [
         {
-          "version": "1.0.1",
-          "publishTimestamp": 1797024565,
+          "version": "1.0.2",
+          "publishTimestamp": 1797060380,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-calculator",
-            "commit": "3d1110492f590fd922c182d1c685bc5496b2f94a"
+            "commit": "5f5e01675c668b21975e77d9169de6252524c466"
           }
         }
       ]
