@@ -96,12 +96,12 @@
       },
       "versions": [
         {
-          "version": "1.2.2",
-          "publishTimestamp": 1797028878,
+          "version": "1.3.1",
+          "publishTimestamp": 1797086751,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-notebook",
-            "commit": "ae0f29b09c1f3e3fcf8b40780119975b01ab9e63"
+            "commit": "28328bcdf7032021f8695a3b894bde192671e32d"
           }
         }
       ]
@@ -144,6 +144,41 @@
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-learning-tutor",
+      "title": {
+        "en": "Learning tutor",
+        "zh-tw": "學習問答小老師",
+        "zh": "学习问答小老师"
+      },
+      "description": {
+        "en": "Adds a Learning tutor agent preset for students from elementary school through university. It answers with guided explanations, searches the web when facts need checking, and saves each understood topic as a Markdown note in the Notebook root or the workspace.",
+        "zh-tw": "新增一個給小學到大學學生的「學習問答小老師」智能體預設。它先給結論，再用生活比喻和逐步理由講解，必要時上網查證，並把每次弄懂的主題整理成 Markdown 筆記（存到 Notebook 根目錄或工作區）。",
+        "zh": "新增一个面向小学到大学学生的「学习问答小老师」智能体预设。它先给结论，再用生活比喻和逐步理由讲解，必要时联网查证，并把每次弄懂的主题整理成 Markdown 笔记（存到 Notebook 根目录或工作区）。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxlYXJuaW5nIHR1dG9yIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2Y2ZGZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhhNWNmZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjYmcpIi8+CiAgPHBhdGggZD0iTTE0IDIxLjVjNS42LTEuMyAxMC44LjIgMTQuNCAyLjd2MjEuM2MtMy42LTIuNS04LjgtNC0xNC40LTIuN1oiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuOTYiLz4KICA8cGF0aCBkPSJNNTAgMjEuNWMtNS42LTEuMy0xMC44LjItMTQuNCAyLjd2MjEuM2MzLjYtMi41IDguOC00IDE0LjQtMi43WiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC45NiIvPgogIDxwYXRoIGQ9Ik0zMiAyNC42djIwLjkiIHN0cm9rZT0iIzViNzRmZiIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC41NSIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMTMuNSIgcj0iNC42IiBmaWxsPSIjZmZkMTY2Ii8+CiAgPHBhdGggZD0iTTMyIDE4LjZ2My40IiBzdHJva2U9IiNmZmQxNjYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "TW199501",
+      "homepage": "https://github.com/TW199501/dsh-learning-tutor",
+      "repository": {
+        "url": "https://github.com/TW199501/dsh-learning-tutor"
+      },
+      "metadata": {
+        "keywords": [],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.3",
+          "publishTimestamp": 1797094737,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/TW199501/dsh-learning-tutor",
+            "commit": "fa2f3ca88d5bbd7d6138c8cd602a8369f5aec34d"
           }
         }
       ]
