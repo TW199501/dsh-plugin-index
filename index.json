@@ -135,12 +135,12 @@
       },
       "versions": [
         {
-          "version": "0.3.0-rc.2",
-          "publishTimestamp": 1797241582,
+          "version": "0.3.0-rc.2-1",
+          "publishTimestamp": 1797242988,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-locale-zh-tw",
-            "commit": "5655cda019f743b40779bbdac3b0a8112f217de2"
+            "commit": "0347893efe1db14d12d0b635aa847d010bf7b351"
           },
           "engines": {
             "dsh": ">=0.3.0-rc.1 <0.5.0"
