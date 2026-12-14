@@ -96,12 +96,12 @@
       },
       "versions": [
         {
-          "version": "1.3.1",
-          "publishTimestamp": 1797086751,
+          "version": "1.3.2",
+          "publishTimestamp": 1797210177,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-notebook",
-            "commit": "28328bcdf7032021f8695a3b894bde192671e32d"
+            "commit": "9649eb3f311c82da5ad9a16b6c1de6c97debd7d4"
           }
         }
       ]
@@ -135,15 +135,15 @@
       },
       "versions": [
         {
-          "version": "0.2.2-rc.5-2",
-          "publishTimestamp": 1797082971,
+          "version": "0.3.0-rc.1",
+          "publishTimestamp": 1797223767,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-locale-zh-tw",
-            "commit": "90aa3df8e985f34a195bd999c3322b7aa98350be"
+            "commit": "919fabe34a4c1b513612c1f63a40ac06f1ddd59c"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0"
+            "dsh": ">=0.3.0-rc.1 <0.5.0"
           }
         }
       ]
