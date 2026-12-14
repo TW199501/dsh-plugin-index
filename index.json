@@ -59,11 +59,11 @@
       "versions": [
         {
           "version": "1.0.2",
-          "publishTimestamp": 1797255072,
+          "publishTimestamp": 1797255725,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-calculator",
-            "commit": "61442780d1049622d2cb520024869245afb9af79"
+            "commit": "108c599d4bb3fe82230fdd89f30c0b0b7783a138"
           }
         }
       ]
@@ -97,11 +97,11 @@
       "versions": [
         {
           "version": "1.3.2",
-          "publishTimestamp": 1797255060,
+          "publishTimestamp": 1797255736,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-notebook",
-            "commit": "410007559628260f3315ffd465213d1454f08277"
+            "commit": "c883ede9169539862447b34da482b30e680b6f51"
           }
         }
       ]
@@ -136,11 +136,11 @@
       "versions": [
         {
           "version": "0.3.0-rc.2-1",
-          "publishTimestamp": 1797255042,
+          "publishTimestamp": 1797255748,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-locale-zh-tw",
-            "commit": "73e9714d72ca3724111ae64d660c535bc55ec5c7"
+            "commit": "fe4ecafd01babfb8c1e01521073f2832b6a72c7e"
           },
           "engines": {
             "dsh": ">=0.3.0-rc.1 <0.5.0"
@@ -174,11 +174,11 @@
       "versions": [
         {
           "version": "1.0.4",
-          "publishTimestamp": 1797255031,
+          "publishTimestamp": 1797255759,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-learning-tutor",
-            "commit": "f37d25342db1751bb0dfc30ef7797277da8f52f7"
+            "commit": "4278c1e734a86ad7912c837bebd3eb5907106ccd"
           }
         }
       ]
