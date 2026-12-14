@@ -173,12 +173,12 @@
       },
       "versions": [
         {
-          "version": "1.0.3",
-          "publishTimestamp": 1797094737,
+          "version": "1.0.4",
+          "publishTimestamp": 1797224428,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-learning-tutor",
-            "commit": "fa2f3ca88d5bbd7d6138c8cd602a8369f5aec34d"
+            "commit": "201e54d1501f57dccc0c7c96d3ea1dbe7f607ab2"
           }
         }
       ]
