@@ -18,7 +18,7 @@ https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.jso
 
 ## 收錄標準
 
-外掛只要符合這幾點，排程重建時就會**自動收錄**，不需要改這個 repo：
+外掛只要符合這幾點，重建時就會**自動收錄**，不需要改這個 repo：
 
 | 條件 | 說明 |
 | --- | --- |
@@ -67,11 +67,13 @@ https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.jso
 | `main` / `dev` / `release` | 工具、設定、文件 | 人（照 elf-team-rule 的 PR 與快轉流程） |
 | `index-data` | **只有 `index.json`**（產生物，不進程式碼分支） | `rebuild-index` workflow 的機器人 |
 
-DSH 讀的是 `index-data`，所以「每 30 分鐘自動收錄」完全不需要 `main` 有任何變更。
+DSH 讀的是 `index-data`，所以自動收錄完全不需要 `main` 有任何變更。
 
 ## 自動收錄
 
-[`rebuild-index`](.github/workflows/rebuild.yml) **每 30 分鐘**跑一次，也可以在
+外掛 repo 的 `main` 有 push 時，它的 CI 會呼叫 index repo 的 `repository_dispatch`（event type
+`plugin-updated`），[`rebuild-index`](.github/workflows/rebuild.yml) 立刻重建，不用等排程。
+`schedule`（每 30 分鐘）只是備援——GitHub 對 cron 會延遲或略過——也可以在
 **Actions → rebuild-index → Run workflow** 手動觸發。每次會：
 
 1. 用 GitHub API 列出 `discover.owner` 名下符合 `discover.match`（`dsh-*`）的 public repo
@@ -79,7 +81,7 @@ DSH 讀的是 `index-data`，所以「每 30 分鐘自動收錄」完全不需�
 3. clone 每個 repo 的預設分支，把 HEAD commit 釘進索引
 4. 只有 `index.json` 真的變了，才提交並推送到 `index-data`
 
-新外掛的流程就是：開發完 → push 到一個 `dsh-*` 的 public repo →（最多等一個排程，或手動觸發）→
+新外掛的流程就是：開發完 → push 到一個 `dsh-*` 的 public repo 的 `main` → 它的 CI 觸發重建 →
 Discover 就看到它。不用回來改任何檔案。
 
 ### 卡片文案怎麼來的
@@ -160,7 +162,7 @@ node tools/check-index.mjs index.json    # 依 format 1 規則驗證
 | `plugins.json` | 索引標題、分類、探索規則與外掛覆寫設定 |
 | `tools/build-index.mjs` | 探索 `dsh-*` repo 並產生 `index.json`（本機模式、`--ci`、`--check`） |
 | `tools/check-index.mjs` | 依 format 1 規則驗證索引 |
-| `.github/workflows/rebuild.yml` | 每 30 分鐘探索並發佈到 `index-data` |
+| `.github/workflows/rebuild.yml` | 由 `repository_dispatch`／排程／手動觸發，探索並發佈到 `index-data` |
 | `.github/workflows/validate.yml` | push／PR 時重建並驗證索引 |
 | `BRANCHING.md` | 這個 repo 的分支規範 |
 
@@ -168,7 +170,7 @@ node tools/check-index.mjs index.json    # 依 format 1 規則驗證
 
 ## 限制
 
-- 排程是每 30 分鐘：剛 push 的外掛最多等一個排程，或到 Actions 手動跑一次。
+- 正常由外掛 repo push `main` 後的 CI 觸發（`repository_dispatch`）；排程（每 30 分鐘）只是備援，GitHub 可能延遲或略過。
 - DSH 端另有 **10 分鐘索引快取**；索引更新後，Discover 按重新整理或等快取過期才會看到。
 - 自動收錄的項目沒有 `category` 與 `engines`；像語言包這種綁 DSH 版本的，要自己補 `engines.dsh`。
 - 外掛 repo 必須公開；DSH 讀索引、讀說明與 git 安裝都不帶憑證。

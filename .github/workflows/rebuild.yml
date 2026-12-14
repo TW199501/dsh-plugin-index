@@ -2,10 +2,13 @@ name: rebuild-index
 
 on:
   schedule:
-    # Every 30 minutes. A plugin repository pushed now is listed within about half an hour, without
-    # waiting for a six-hour window; workflow_dispatch is still the way to publish immediately.
+    # Fallback only: GitHub may delay or skip scheduled runs. The normal trigger is repository_dispatch
+    # (a plugin repository pushed its main branch) or a manual workflow_dispatch.
     - cron: '*/30 * * * *'
   workflow_dispatch:
+  repository_dispatch:
+    # A plugin repository pushes its main branch and asks for an immediate rebuild.
+    types: [plugin-updated]
 
 permissions:
   contents: write
