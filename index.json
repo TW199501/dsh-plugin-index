@@ -182,6 +182,41 @@
           }
         }
       ]
+    },
+    {
+      "name": "dsh-subscription-login",
+      "title": {
+        "en": "Claude / Codex subscription sign-in",
+        "zh-tw": "Claude / Codex 訂閱制登入",
+        "zh": "Claude / Codex 订阅制登录"
+      },
+      "description": {
+        "en": "Adds Claude (Pro/Max) and ChatGPT (Codex) subscription sign-in cards to Settings → Models. Each card starts the provider's own OAuth flow, so there is no API key to paste. The grant is stored in DSH's credential store as llm-pi-ai/anthropic or llm-pi-ai/openai-codex and refreshes automatically; the model routes come from the shipped pi-ai adapter and their models appear in the model picker. Signing out removes the local grant only. A Claude Pro/Max or ChatGPT Plus/Pro subscription is required.",
+        "zh-tw": "在「設定 → 模型」加入 Claude（Pro/Max）與 ChatGPT（Codex）的訂閱制登入卡片。每張卡片會啟動供應商自己的 OAuth 流程，不需貼上 API 金鑰；授權會存於 DSH 憑證儲存區的 llm-pi-ai/anthropic 或 llm-pi-ai/openai-codex 並自動更新。模型路由由內建的 pi-ai 介面提供，登入後模型便會出現在模型選擇器。登出只會移除本機授權。需要 Claude Pro/Max 或 ChatGPT Plus/Pro 訂閱方案。",
+        "zh": "在“设置 → 模型”加入 Claude（Pro/Max）与 ChatGPT（Codex）的订阅制登录卡片。每张卡片会启动供应商自己的 OAuth 流程，不需粘贴 API 密钥；授权会存于 DSH 凭据存储区的 llm-pi-ai/anthropic 或 llm-pi-ai/openai-codex 并自动刷新。模型路由由内置的 pi-ai 适配器提供，登录后模型会出现在模型选择器。退出登录只会移除本机授权。需要 Claude Pro/Max 或 ChatGPT Plus/Pro 订阅方案。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3Vic2NyaXB0aW9uS2V5IiB4MT0iOCIgeTE9IjYiIHgyPSIyOSIgeTI9IjMwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNFMzkzNkMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkY5RThGIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSIxMyIgY3k9IjEyLjYiIHI9IjUuMiIgc3Ryb2tlPSJ1cmwoI3N1YnNjcmlwdGlvbktleSkiIHN0cm9rZS13aWR0aD0iMi44Ii8+CiAgPHBhdGggZD0iTTE2LjggMTYuNCAyOC40IDI4IiBzdHJva2U9InVybCgjc3Vic2NyaXB0aW9uS2V5KSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yNC4zIDIzLjkgMjEuNCAyNi44TTI3IDI2LjYgMjQuNiAyOSIgc3Ryb2tlPSJ1cmwoI3N1YnNjcmlwdGlvbktleSkiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "TW199501",
+      "homepage": "https://github.com/TW199501/dsh-subscription-login",
+      "repository": {
+        "url": "https://github.com/TW199501/dsh-subscription-login"
+      },
+      "metadata": {
+        "keywords": [],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1797252585,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/TW199501/dsh-subscription-login",
+            "commit": "726025fe2a18b0d0e7065d895ec6fe2fc28006d3"
+          }
+        }
+      ]
     }
   ]
 }
