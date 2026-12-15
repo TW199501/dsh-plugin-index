@@ -12,7 +12,7 @@ https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.jso
 
 ## 版本
 
-目前版本 [`v0.1.0`](https://github.com/TW199501/dsh-plugin-index/releases/tag/v0.1.0)。
+目前版本 [`v0.1.2`](https://github.com/TW199501/dsh-plugin-index/releases/tag/v0.1.2)。
 `v<semver>` 標記的是工具與文件的版本（這個 repo 沒有 `package.json`）；索引資料本身沒有版本，
 `format: 1` 才是格式版本。打版本的流程見 [BRANCHING.md](BRANCHING.md)。
 
@@ -31,9 +31,15 @@ https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.jso
 
 | 外掛 | 版本 | 分類 | 說明 |
 |---|---|---|---|
-| [`dsh-calculator`](https://github.com/TW199501/dsh-calculator) | 1.0.1 | 工具 | 側邊欄計算機：螢幕鍵盤、即時算式、紀錄與複製結果 |
-| [`dsh-notebook`](https://github.com/TW199501/dsh-notebook) | 1.1.0 | 筆記 | 資料夾樹 Markdown 筆記本，內建 md-editor-rt 即時預覽 |
-| [`dsh-locale-zh-tw`](https://github.com/TW199501/dsh-locale-zh-tw) | 0.2.2-rc.5 | 語言 | 繁體中文（台灣）介面語言 |
+| [`dsh-calculator`](https://github.com/TW199501/dsh-calculator) | 1.0.2 | 工具 | 側邊欄計算機：螢幕鍵盤、即時算式、紀錄與複製結果 |
+| [`dsh-notebook`](https://github.com/TW199501/dsh-notebook) | 1.4.0 | 筆記 | 資料夾樹 Markdown 筆記本，內建 md-editor-rt 即時預覽 |
+| [`dsh-locale-zh-tw`](https://github.com/TW199501/dsh-locale-zh-tw) | 0.3.0-rc.2-1 | 語言 | 繁體中文（台灣）介面語言 |
+| [`@tw199501/dsh-browser`](https://github.com/TW199501/dsh-browser-webview) | 0.7.0 | — | 右側邊欄的 Orca 瀏覽器分頁（DSH Desktop webview） |
+| [`dsh-learning-tutor`](https://github.com/TW199501/dsh-learning-tutor) | 1.0.4 | — | 「學習問答小老師」智能體預設：引導式問答、上網查證與 Markdown 筆記 |
+| [`dsh-subscription-login`](https://github.com/TW199501/dsh-subscription-login) | 1.0.0 | — | Claude（Pro/Max）與 ChatGPT（Codex）訂閱制登入卡片 |
+
+版本以 [`index-data` 的 `index.json`](https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.json) 為準；
+分類欄 `—` 表示沒有在 `plugins.json` 指定 `category`（自動收錄的項目不會自動分類）。
 
 每個版本都釘在一個**已推送到 GitHub 的 commit** 上，DSH 安裝時會用像
 `git+https://github.com/TW199501/dsh-calculator.git#fbaa05d…` 的網址把 package 加進 profile。
@@ -71,8 +77,9 @@ DSH 讀的是 `index-data`，所以自動收錄完全不需要 `main` 有任何�
 
 ## 自動收錄
 
-外掛 repo 的 `main` 有 push 時，它的 CI 會呼叫 index repo 的 `repository_dispatch`（event type
-`plugin-updated`），[`rebuild-index`](.github/workflows/rebuild.yml) 立刻重建，不用等排程。
+外掛 repo 的 `main` 有 push 時，它的 CI（`notify-index` job）會用 `INDEX_DISPATCH_TOKEN` 呼叫 index repo 的
+`workflow_dispatch` API，[`rebuild-index`](.github/workflows/rebuild.yml) 立刻重建，不用等排程。
+token 的設定方式見 [docs/token-setup.md](docs/token-setup.md)。
 `schedule`（每 30 分鐘）只是備援——GitHub 對 cron 會延遲或略過——也可以在
 **Actions → rebuild-index → Run workflow** 手動觸發。每次會：
 
@@ -162,7 +169,8 @@ node tools/check-index.mjs index.json    # 依 format 1 規則驗證
 | `plugins.json` | 索引標題、分類、探索規則與外掛覆寫設定 |
 | `tools/build-index.mjs` | 探索 `dsh-*` repo 並產生 `index.json`（本機模式、`--ci`、`--check`） |
 | `tools/check-index.mjs` | 依 format 1 規則驗證索引 |
-| `.github/workflows/rebuild.yml` | 由 `repository_dispatch`／排程／手動觸發，探索並發佈到 `index-data` |
+| `.github/workflows/rebuild.yml` | 由 `repository_dispatch`／`workflow_dispatch`／排程／手動觸發，探索並發佈到 `index-data` |
+| `docs/token-setup.md` | `INDEX_DISPATCH_TOKEN` 的建立、設定與驗證 |
 | `.github/workflows/validate.yml` | push／PR 時重建並驗證索引 |
 | `BRANCHING.md` | 這個 repo 的分支規範 |
 
@@ -170,7 +178,7 @@ node tools/check-index.mjs index.json    # 依 format 1 規則驗證
 
 ## 限制
 
-- 正常由外掛 repo push `main` 後的 CI 觸發（`repository_dispatch`）；排程（每 30 分鐘）只是備援，GitHub 可能延遲或略過。
+- 正常由外掛 repo push `main` 後的 CI 觸發（`workflow_dispatch` API，見 [docs/token-setup.md](docs/token-setup.md)）；排程（每 30 分鐘）只是備援，GitHub 可能延遲或略過。
 - DSH 端另有 **10 分鐘索引快取**；索引更新後，Discover 按重新整理或等快取過期才會看到。
 - 自動收錄的項目沒有 `category` 與 `engines`；像語言包這種綁 DSH 版本的，要自己補 `engines.dsh`。
 - 外掛 repo 必須公開；DSH 讀索引、讀說明與 git 安裝都不帶憑證。
