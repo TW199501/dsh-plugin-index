@@ -171,12 +171,12 @@
       },
       "versions": [
         {
-          "version": "0.6.0",
-          "publishTimestamp": 1797327517,
+          "version": "0.7.0",
+          "publishTimestamp": 1797331389,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-browser-webview",
-            "commit": "68176eb13d5cb551ab59e10c7510e2744ffb725e"
+            "commit": "7294b8e827809bfc5833c44f8054ad0f6b4d5188"
           }
         }
       ]
