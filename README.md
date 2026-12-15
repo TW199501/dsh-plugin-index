@@ -71,8 +71,9 @@ DSH 讀的是 `index-data`，所以自動收錄完全不需要 `main` 有任何�
 
 ## 自動收錄
 
-外掛 repo 的 `main` 有 push 時，它的 CI 會呼叫 index repo 的 `repository_dispatch`（event type
-`plugin-updated`），[`rebuild-index`](.github/workflows/rebuild.yml) 立刻重建，不用等排程。
+外掛 repo 的 `main` 有 push 時，它的 CI（`notify-index` job）會用 `INDEX_DISPATCH_TOKEN` 呼叫 index repo 的
+`workflow_dispatch` API，[`rebuild-index`](.github/workflows/rebuild.yml) 立刻重建，不用等排程。
+token 的設定方式見 [docs/token-setup.md](docs/token-setup.md)。
 `schedule`（每 30 分鐘）只是備援——GitHub 對 cron 會延遲或略過——也可以在
 **Actions → rebuild-index → Run workflow** 手動觸發。每次會：
 
@@ -162,7 +163,8 @@ node tools/check-index.mjs index.json    # 依 format 1 規則驗證
 | `plugins.json` | 索引標題、分類、探索規則與外掛覆寫設定 |
 | `tools/build-index.mjs` | 探索 `dsh-*` repo 並產生 `index.json`（本機模式、`--ci`、`--check`） |
 | `tools/check-index.mjs` | 依 format 1 規則驗證索引 |
-| `.github/workflows/rebuild.yml` | 由 `repository_dispatch`／排程／手動觸發，探索並發佈到 `index-data` |
+| `.github/workflows/rebuild.yml` | 由 `repository_dispatch`／`workflow_dispatch`／排程／手動觸發，探索並發佈到 `index-data` |
+| `docs/token-setup.md` | `INDEX_DISPATCH_TOKEN` 的建立、設定與驗證 |
 | `.github/workflows/validate.yml` | push／PR 時重建並驗證索引 |
 | `BRANCHING.md` | 這個 repo 的分支規範 |
 
@@ -170,7 +172,7 @@ node tools/check-index.mjs index.json    # 依 format 1 規則驗證
 
 ## 限制
 
-- 正常由外掛 repo push `main` 後的 CI 觸發（`repository_dispatch`）；排程（每 30 分鐘）只是備援，GitHub 可能延遲或略過。
+- 正常由外掛 repo push `main` 後的 CI 觸發（`workflow_dispatch` API，見 [docs/token-setup.md](docs/token-setup.md)）；排程（每 30 分鐘）只是備援，GitHub 可能延遲或略過。
 - DSH 端另有 **10 分鐘索引快取**；索引更新後，Discover 按重新整理或等快取過期才會看到。
 - 自動收錄的項目沒有 `category` 與 `engines`；像語言包這種綁 DSH 版本的，要自己補 `engines.dsh`。
 - 外掛 repo 必須公開；DSH 讀索引、讀說明與 git 安裝都不帶憑證。
