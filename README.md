@@ -12,7 +12,7 @@ https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.jso
 
 ## 版本
 
-目前版本 [`v0.1.0`](https://github.com/TW199501/dsh-plugin-index/releases/tag/v0.1.0)。
+目前版本 [`v0.1.2`](https://github.com/TW199501/dsh-plugin-index/releases/tag/v0.1.2)。
 `v<semver>` 標記的是工具與文件的版本（這個 repo 沒有 `package.json`）；索引資料本身沒有版本，
 `format: 1` 才是格式版本。打版本的流程見 [BRANCHING.md](BRANCHING.md)。
 
@@ -31,9 +31,15 @@ https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.jso
 
 | 外掛 | 版本 | 分類 | 說明 |
 |---|---|---|---|
-| [`dsh-calculator`](https://github.com/TW199501/dsh-calculator) | 1.0.1 | 工具 | 側邊欄計算機：螢幕鍵盤、即時算式、紀錄與複製結果 |
-| [`dsh-notebook`](https://github.com/TW199501/dsh-notebook) | 1.1.0 | 筆記 | 資料夾樹 Markdown 筆記本，內建 md-editor-rt 即時預覽 |
-| [`dsh-locale-zh-tw`](https://github.com/TW199501/dsh-locale-zh-tw) | 0.2.2-rc.5 | 語言 | 繁體中文（台灣）介面語言 |
+| [`dsh-calculator`](https://github.com/TW199501/dsh-calculator) | 1.0.2 | 工具 | 側邊欄計算機：螢幕鍵盤、即時算式、紀錄與複製結果 |
+| [`dsh-notebook`](https://github.com/TW199501/dsh-notebook) | 1.4.0 | 筆記 | 資料夾樹 Markdown 筆記本，內建 md-editor-rt 即時預覽 |
+| [`dsh-locale-zh-tw`](https://github.com/TW199501/dsh-locale-zh-tw) | 0.3.0-rc.2-1 | 語言 | 繁體中文（台灣）介面語言 |
+| [`@tw199501/dsh-browser`](https://github.com/TW199501/dsh-browser-webview) | 0.7.0 | — | 右側邊欄的 Orca 瀏覽器分頁（DSH Desktop webview） |
+| [`dsh-learning-tutor`](https://github.com/TW199501/dsh-learning-tutor) | 1.0.4 | — | 「學習問答小老師」智能體預設：引導式問答、上網查證與 Markdown 筆記 |
+| [`dsh-subscription-login`](https://github.com/TW199501/dsh-subscription-login) | 1.0.0 | — | Claude（Pro/Max）與 ChatGPT（Codex）訂閱制登入卡片 |
+
+版本以 [`index-data` 的 `index.json`](https://raw.githubusercontent.com/TW199501/dsh-plugin-index/index-data/index.json) 為準；
+分類欄 `—` 表示沒有在 `plugins.json` 指定 `category`（自動收錄的項目不會自動分類）。
 
 每個版本都釘在一個**已推送到 GitHub 的 commit** 上，DSH 安裝時會用像
 `git+https://github.com/TW199501/dsh-calculator.git#fbaa05d…` 的網址把 package 加進 profile。
