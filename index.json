@@ -155,8 +155,8 @@
         "zh": "Orca 瀏覽器"
       },
       "description": {
-        "en": "Adds a browser tab to the right Sidebar that uses DSH Desktop's leased webview bridge. Phase 0 supports basic navigation (back, forward, reload, address bar). Open the right Sidebar guide and choose Orca browser. DSH Desktop only; persistent profiles, cookie import and agent tools are not part of this build.",
-        "zh": "在右側邊欄新增瀏覽器分頁，使用 DSH Desktop 的 lease webview bridge。Phase 0 支援基本導航（上一頁、下一頁、重新載入、網址列）。開啟右側邊欄導覽頁並選擇 Orca 瀏覽器。僅支援 DSH Desktop；此版本尚未包含持久 Profile、cookie 匯入與 agent 工具。"
+        "en": "Orca-style multi-tab browser in the DSH Desktop right Sidebar: omnibox and search, history, Find, viewport presets, session profiles, Grab/Annotate/Draw markup (layers, crop, PNG/JPEG/PDF), and JSON backup for annotations and history. Phase 7 / v0.7.0; DSH Desktop only. Persistent profiles, cookie import, CDP and Host-side agent tools are upstream-blocked and not implemented; see the README for details.",
+        "zh": "Orca 風格的右側邊欄多分頁瀏覽器：網址列與搜尋、瀏覽歷史、Find、視埠預設、工作階段 Profile、Grab／標註／Draw 畫記（圖層、裁切、PNG／JPEG／PDF），以及標註與歷史的 JSON 備份。Phase 7／v0.7.0；僅支援 DSH Desktop。持久 Profile、Cookie 匯入、CDP 與 Host-side agent 工具受 DSH Desktop 上游 API 限制，尚未實作；詳見 README。"
       },
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyOCIgZmlsbD0iIzFkNGVkOCIvPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjM2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNSIvPgogIDxlbGxpcHNlIGN4PSI2NCIgY3k9IjY0IiByeD0iMTUiIHJ5PSIzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8cGF0aCBkPSJNMjggNjRoNzJNMzQgNDZoNjBNMzQgODJoNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNNjQgMjJsNyAxMy03IDEzLTctMTN6IiBmaWxsPSIjZmJiZjI0Ii8+Cjwvc3ZnPgo=",
       "author": "TW199501",
@@ -172,11 +172,11 @@
       "versions": [
         {
           "version": "0.7.0",
-          "publishTimestamp": 1797331389,
+          "publishTimestamp": 1797505289,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-browser-webview",
-            "commit": "7294b8e827809bfc5833c44f8054ad0f6b4d5188"
+            "commit": "cacec281aaea3f546083ae4d2c1f083215b5ac35"
           }
         }
       ]
