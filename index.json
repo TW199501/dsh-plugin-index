@@ -241,12 +241,12 @@
       },
       "versions": [
         {
-          "version": "1.0.0",
-          "publishTimestamp": 1797255488,
+          "version": "1.0.1",
+          "publishTimestamp": 1798792826,
           "source": {
             "type": "git",
             "url": "https://github.com/TW199501/dsh-subscription-login",
-            "commit": "129c5bcb33bba1d44f35982572382b8f854d4e2e"
+            "commit": "0d1caef48cbeabef6ec3ca74c4c560fd8df363bc"
           }
         }
       ]
